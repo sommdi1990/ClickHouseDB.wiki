@@ -53,4 +53,55 @@ curl -X POST http://localhost:8000/students \
 
 > توجه: در ClickHouse کلیدها به صورت UUID تولید می‌شوند و درج رکورد بسیار سریع است.
 
+## کلاینت‌ها و روش‌های اتصال
+
+- HTTP:
+
+```bash
+curl 'http://localhost:8123/?query=SELECT%201'    # پاسخ: 1
+```
+
+- Native (باینری) با `clickhouse-client` داخل کانتینر:
+
+```bash
+docker exec -it music_school_clickhouse clickhouse-client -q "SELECT version()"
+```
+
+- درایورها: Go (`github.com/ClickHouse/clickhouse-go/v2`)، Python (`clickhouse-connect`) و ...
+
+## فرمت‌های ورودی/خروجی رایج
+
+- `CSV`, `TSV`, `JSONEachRow`, `Parquet`
+
+مثال درج سریع با HTTP و JSONEachRow:
+
+```bash
+curl -sS 'http://localhost:8123/?query=INSERT%20INTO%20students%20FORMAT%20JSONEachRow' \
+  --data-binary '{"student_id":"00000000-0000-0000-0000-000000000001","first_name":"علی","last_name":"مرادی","phone":"0912","email":"a@m","birth_date":"2006-01-01"}'
+```
+
+## نکات امنیت پایه‌ای در لوکال
+
+- در محیط توسعه معمولاً کاربر پیش‌فرض `default` بدون رمز عبور است. برای تولید، از RBAC استفاده کنید.
+- راه‌اندازی سریع رمز برای کاربر پیش‌فرض (نمونه، برای لوکال):
+
+```bash
+docker exec -it music_school_clickhouse clickhouse-client -q "ALTER USER default IDENTIFIED BY 'devpass'"
+```
+
+- پورت‌ها را در محیط تولید پابلیک نکنید؛ از شبکه داخلی و TLS استفاده کنید.
+
+## پراپرتی‌ها و تنظیمات متداول اجرا
+
+- تغییر تعداد رشته‌ها در کوئری:
+
+```bash
+curl 'http://localhost:8123/?max_threads=4&query=SELECT%20count()%20FROM%20students'
+```
+
+- محدودیت حافظه:
+
+```bash
+curl 'http://localhost:8123/?max_memory_usage=1e9&query=SELECT%20count()%20FROM%20students'
+```
 

@@ -22,4 +22,19 @@ curl 'http://localhost:8123/?query=SELECT+version()'
 
 یا وارد کانتینر شوید و از `clickhouse-client` استفاده کنید (در نسخه‌های رسمی موجود است).
 
+## تفاوت PRIMARY KEY و ORDER BY چیست؟
+
+در MergeTree ایندکس B-Tree وجود ندارد؛ `ORDER BY` ترتیب فیزیکی و ایندکس داده‌گریز را تعیین می‌کند. `PRIMARY KEY` معمولاً
+همان `ORDER BY` است.
+
+## کِی از Summing/Aggregating/Replacing استفاده کنم؟
+
+- Summing: مجموع‌گیری در ادغام پارت‌ها کافی است
+- Aggregating: نیاز به حالت‌های تجمعی پیچیده و Merge در زمان کوئری
+- Replacing: حفظ آخرین نسخه‌ی یک رکورد بر اساس کلید/نسخه
+
+## آیا Window Functionها پشتیبانی می‌شوند؟
+
+بله، با `OVER (PARTITION BY ... ORDER BY ...)` و فریم‌های مختلف
+
 

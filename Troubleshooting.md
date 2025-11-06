@@ -27,4 +27,20 @@ docker volume rm clickhousedb_clickhouse_data
 docker compose up -d --build
 ```
 
+## قطعات زیاد و Merge کند است
+
+- اندازه Batch درج را افزایش دهید (۱k–100k)
+- از پارتیشن‌های درشت‌تر استفاده کنید
+- بررسی `system.merges` و تنظیمات Merge
+
+## جهش‌ها (Mutation) گیر کرده‌اند
+
+- وضعیت در `system.mutations` بررسی شود
+- تعداد جهش‌های همزمان را محدود کنید؛ جداول شلوغ را در ساعت کم‌ترافیک به‌روز کنید
+
+## حافظه ناکافی در کوئری‌های بزرگ
+
+- `max_memory_usage` را افزایش دهید یا `max_bytes_before_external_*` را تنظیم کنید
+- از projection/MV برای کاهش هزینه محاسباتی استفاده کنید
+
 
