@@ -19,6 +19,7 @@ docker compose up -d --build
 
 - ClickHouse HTTP: `http://localhost:8123/`
 - سرویس API (Go/Gin): `http://localhost:8000/health`
+- Tabix (رابط وب ClickHouse): `http://localhost:8080`
 
 3. پس از بالا آمدن کانتینرها، اسکریپت‌های `clickhouse/init` به صورت خودکار اجرا شده و دیتابیس `music_school`، جداول و
    داده‌های نمونه ایجاد می‌شوند.
@@ -52,6 +53,22 @@ curl -X POST http://localhost:8000/students \
 ```
 
 > توجه: در ClickHouse کلیدها به صورت UUID تولید می‌شوند و درج رکورد بسیار سریع است.
+
+## استفاده از رابط گرافیکی وب (Tabix)
+
+- آدرس دسترسی: `http://localhost:8080`
+- ایجاد اتصال جدید در Tabix:
+    - System/Driver: `HTTP`
+    - Host: `clickhouse` (اگر از داخل شبکه Docker هستید) یا `localhost`
+    - Port: `8123`
+    - User: `default`
+    - Password: خالی در حالت پیش‌فرض لوکال (یا مقدار تنظیم‌شده توسط شما)
+    - Database: `music_school`
+
+نکته‌ها:
+
+- اگر برای کاربر `default` رمز تعریف کرده‌اید، همان را وارد کنید.
+- در صورتی که از سرویس‌های دیگر در همان شبکه Docker به ClickHouse متصل می‌شوید، مقدار Host را `clickhouse` قرار دهید.
 
 ## کلاینت‌ها و روش‌های اتصال
 
